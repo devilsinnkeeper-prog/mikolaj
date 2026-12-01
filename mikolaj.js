@@ -12,8 +12,8 @@
   var VOLUME = 0.25;                 // głośność dzwoneczków (0–1)
   var GIFT = true;                   // czy z sań wypada prezent
   var TITLE = "Ho ho ho!";
-  var TEXT_USER = "Zaprzęg wezwany przez ";   // + nick
-  var TEXT_NOUSER = "Świąteczny zaprzęg nadlatuje!";
+  var TEXT_USER = "Mikołaj leci do ";   // + nick + "!"
+  var TEXT_NOUSER = "Mikołaj leci!";
   // --------------------------------
 
   if (/^\$\(/.test(USER)) USER = "";
@@ -188,7 +188,7 @@
   bn.className = "bn";
   var t1 = document.createElement("div"); t1.className = "t1"; t1.textContent = "🎅 " + TITLE + " 🎄";
   var t2 = document.createElement("div"); t2.className = "t2";
-  if (USER) { t2.textContent = TEXT_USER; var b = document.createElement("b"); b.textContent = USER; t2.appendChild(b); }
+  if (USER) { t2.textContent = TEXT_USER; var b = document.createElement("b"); b.textContent = USER; t2.appendChild(b); t2.appendChild(document.createTextNode("!")); }
   else t2.textContent = TEXT_NOUSER;
   bn.appendChild(t1); bn.appendChild(t2);
   root.appendChild(bn);
